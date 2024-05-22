@@ -291,6 +291,11 @@ target_sources(sentry PRIVATE "${PROJECT_SOURCE_DIR}/include/sentry.h")
 add_library(sentry::sentry ALIAS sentry)
 add_subdirectory(src)
 
+if(SENTRY_LIBRARY_TYPE STREQUAL "STATIC")
+	# Avoid exporting JSMN symbols into the static library
+	target_compile_definitions(sentry PRIVATE JSMN_STATIC)
+endif()
+
 target_compile_definitions(sentry PRIVATE SENTRY_HANDLER_STACK_SIZE=${SENTRY_HANDLER_STACK_SIZE})
 if(WIN32)
 	target_compile_definitions(sentry PRIVATE SENTRY_THREAD_STACK_GUARANTEE_FACTOR=${SENTRY_THREAD_STACK_GUARANTEE_FACTOR})
